@@ -1,0 +1,72 @@
+.filter-card,
+.detail-card {
+  margin-bottom: 18px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.consult-col {
+  align-self: end;
+}
+
+.invalid-range {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.field-lbl {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.report-top-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 5px;
+}
+
+.bar-pct {
+  font-weight: 700;
+}
+
+.bar-track {
+  height: 11px;
+  border-radius: 999px;
+  background: #fee2e2;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 920px) {
+  .filter-grid,
+  .report-top-grid {
+    grid-template-columns: 1fr;
+  }
+}

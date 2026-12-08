@@ -1,0 +1,84 @@
+<app-page-header
+  title="Métricas Históricas"
+  subtitle="Series de tiempo de CPU, RAM, espacio libre en disco y disponibilidad recolectadas desde Prometheus"
+/>
+
+<div class="card filter-card">
+  <div class="filter-grid">
+    <div>
+      <label class="field-lbl">Servidor</label>
+      <select class="select" [(ngModel)]="selectedServidor" (change)="loadMetricas()">
+        <option [ngValue]="null">Todos los servidores</option>
+        @for (srv of servidores; track srv.id_servidor) {
+          <option [ngValue]="srv.id_servidor">{{ srv.nombre }} ({{ srv.tipo_nodo }})</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label class="field-lbl">Fecha Inicio</label>
+      <input type="date" class="input" [(ngModel)]="fechaInicio" />
+    </div>
+    <div>
+      <label class="field-lbl">Fecha Fin</label>
+      <input type="date" class="input" [(ngModel)]="fechaFin" />
+    </div>
+    <div class="apply-col">
+      <button class="btn btn-primary" (click)="loadMetricas()" [disabled]="loading">
+        {{ loading ? 'Consultando...' : 'Aplicar Filtros' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-alert-banner [error]="errorMsg" />
+
+<div class="charts-grid">
+  <div class="card">
+    <h2 class="card-title">CPU (%)</h2>
+    <app-area-chart [points]="cpuPoints" color="#6366f1" [threshold]="85" gradientId="mCpu" />
+  </div>
+  <div class="card">
+    <h2 class="card-title">RAM (%)</h2>
+    <app-area-chart [points]="ramPoints" color="#0d9488" [threshold]="85" gradientId="mRam" />
+  </div>
+  <div class="card">
+    <h2 class="card-title">Disco Libre (%)</h2>
+    <app-area-chart [points]="diskPoints" color="#0284c7" [threshold]="15" gradientId="mDisk" />
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Últimos Registros Persistidos ({{ metricas.length }})</h2>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Fecha (UTC)</th>
+          <th>Servidor</th>
+          <th>Tipo</th>
+          <th>CPU</th>
+          <th>RAM</th>
+          <th>Disco Libre</th>
+          <th>Uptime</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (m of metricas.slice(0, 50); track m.id_metrica) {
+          <tr>
+            <td>{{ m.fecha_registro | date : 'yyyy-MM-dd HH:mm:ss' : 'UTC' }}</td>
+            <td><strong>{{ m.servidor_nombre }}</strong></td>
+            <td>{{ m.tipo_nodo }}</td>
+            <td>{{ m.uso_cpu }}%</td>
+            <td>{{ m.uso_ram }}%</td>
+            <td>{{ m.espacio_disco_libre }}%</td>
+            <td><app-status-badge [label]="m.uptime ? 'UP' : 'DOWN'" /></td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="empty-state">No existen métricas para los filtros seleccionados.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

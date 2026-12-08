@@ -1,0 +1,75 @@
+<app-page-header
+  title="Panel Principal"
+  subtitle="Monitoreo centralizado en tiempo real de infraestructura TI crítica (actualización cada 10 s)"
+>
+  <div class="window-pills">
+    @for (h of [1, 6, 24]; track h) {
+      <button class="pill-btn" [class.active]="selectedHours === h" (click)="changeWindow(h)">
+        {{ h }}h
+      </button>
+    }
+  </div>
+  <button class="btn btn-outline btn-sm" (click)="loadData()" [disabled]="loading">
+    {{ loading ? 'Actualizando...' : 'Actualizar' }}
+  </button>
+  <a routerLink="/reportes" class="btn btn-primary btn-sm">Exportar PDF SLA</a>
+</app-page-header>
+
+<app-alert-banner [error]="errorMsg" />
+
+@if (data) {
+  <section class="kpi-grid">
+    <app-kpi-card
+      label="Tiempo en línea"
+      [value]="slaFormatted"
+      [subtitle]="'Cumplimiento global en las últimas ' + data.ventana_horas + ' horas'"
+      [badgeLabel]="'Meta ' + data.kpis.sla_meta + '%'"
+      [badgeVariant]="slaOk ? 'success' : 'danger'"
+      [tone]="slaOk ? 'success' : 'danger'"
+    />
+
+    <app-kpi-card
+      label="Alertas Activas"
+      [value]="'' + data.kpis.alertas_activas"
+      subtitle="Incidentes abiertos o en atención"
+      [badgeLabel]="'' + data.kpis.alertas_activas"
+      [badgeVariant]="data.kpis.alertas_activas > 0 ? 'danger' : 'success'"
+      [badgeDot]="true"
+      [tone]="data.kpis.alertas_activas > 0 ? 'danger' : 'default'"
+    />
+
+    <app-kpi-card
+      label="Servidores Totales"
+      [value]="'' + data.kpis.servidores_totales"
+      [subtitle]="serversBreakdownText"
+      [badgeLabel]="data.kpis.servidores_activos + '/' + data.kpis.servidores_totales + ' activos'"
+      badgeVariant="info"
+      [badgeDot]="true"
+      tone="primary"
+    />
+  </section>
+
+  <section class="mid-grid">
+    <app-server-health-card [servidores]="data.servidores" />
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="card-title">Uso de CPU</h2>
+        <app-status-badge label="Umbral > 85%" variant="neutral" />
+      </div>
+      <div class="metric-big">{{ data.kpis.cpu_global_actual | number : '1.1-1' }}%</div>
+      <app-area-chart [points]="cpuPoints" color="#6366f1" [threshold]="85" gradientId="cpuGrad" />
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2 class="card-title">Uso de RAM</h2>
+        <app-status-badge label="Umbral > 85%" variant="neutral" />
+      </div>
+      <div class="metric-big">{{ data.kpis.ram_global_actual | number : '1.1-1' }}%</div>
+      <app-area-chart [points]="ramPoints" color="#0d9488" [threshold]="85" gradientId="ramGrad" />
+    </div>
+  </section>
+
+  <app-active-incidents-card [incidentes]="data.incidentes_activos" />
+}

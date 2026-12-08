@@ -1,0 +1,27 @@
+.form-card {
+  margin-bottom: 18px;
+}
+
+.create-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.full-col {
+  grid-column: 1 / -1;
+}
+
+.field-lbl {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+@media (max-width: 820px) {
+  .create-grid {
+    grid-template-columns: 1fr;
+  }
+}

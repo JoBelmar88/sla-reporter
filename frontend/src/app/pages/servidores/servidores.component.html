@@ -1,0 +1,99 @@
+<app-page-header
+  title="Servidores Monitoreados"
+  subtitle="Inventario de nodos críticos conectados a Prometheus y estado actual de hardware"
+>
+  <button class="btn btn-outline btn-sm" (click)="loadServidores()">Actualizar</button>
+  @if (isAdmin) {
+    <button class="btn btn-primary btn-sm" (click)="toggleCreateForm()">
+      {{ showForm && !editingServidor ? 'Cancelar' : '+ Nuevo Servidor' }}
+    </button>
+  }
+</app-page-header>
+
+<app-alert-banner [error]="errorMsg" [success]="successMsg" />
+
+@if (showForm && isAdmin) {
+  <app-servidor-form
+    [servidor]="editingServidor"
+    (save)="guardarServidor($event)"
+    (cancelled)="cancelForm()"
+  />
+}
+
+<div class="card">
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Dirección / Target</th>
+          <th>Tipo</th>
+          <th>Estado</th>
+          <th>CPU</th>
+          <th>RAM</th>
+          <th>Disco Libre</th>
+          <th>Incidentes Activos</th>
+          <th>Última Métrica (UTC)</th>
+          @if (isAdmin) {
+            <th>Acciones</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (srv of servidores; track srv.id_servidor) {
+          <tr>
+            <td>#{{ srv.id_servidor }}</td>
+            <td><strong>{{ srv.nombre }}</strong></td>
+            <td><code>{{ srv.direccion_ip }}</code></td>
+            <td><app-status-badge [label]="srv.tipo_nodo" variant="info" /></td>
+            <td><app-status-badge [label]="srv.estado_actual" [dot]="true" /></td>
+            <td>
+              <span [class.text-alert]="(srv.uso_cpu ?? 0) > 85">
+                {{ srv.uso_cpu !== null && srv.uso_cpu !== undefined ? srv.uso_cpu + '%' : '—' }}
+              </span>
+            </td>
+            <td>
+              <span [class.text-alert]="(srv.uso_ram ?? 0) > 85">
+                {{ srv.uso_ram !== null && srv.uso_ram !== undefined ? srv.uso_ram + '%' : '—' }}
+              </span>
+            </td>
+            <td>
+              <span
+                [class.text-alert]="
+                  srv.espacio_disco_libre !== null &&
+                  srv.espacio_disco_libre !== undefined &&
+                  srv.espacio_disco_libre < 15
+                "
+              >
+                {{
+                  srv.espacio_disco_libre !== null && srv.espacio_disco_libre !== undefined
+                    ? srv.espacio_disco_libre + '%'
+                    : '—'
+                }}
+              </span>
+            </td>
+            <td>
+              <app-status-badge
+                [label]="'' + (srv.incidentes_activos || 0)"
+                [variant]="(srv.incidentes_activos || 0) > 0 ? 'danger' : 'neutral'"
+              />
+            </td>
+            <td>
+              {{
+                srv.ultima_metrica
+                  ? (srv.ultima_metrica | date : 'yyyy-MM-dd HH:mm:ss' : 'UTC')
+                  : 'Sin datos'
+              }}
+            </td>
+            @if (isAdmin) {
+              <td>
+                <button class="btn btn-outline btn-sm" (click)="editarServidor(srv)">Editar</button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

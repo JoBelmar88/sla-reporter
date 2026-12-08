@@ -1,0 +1,121 @@
+<app-page-header
+  title="Gestión de Incidentes y Alertas"
+  subtitle="Trazabilidad inmutable de caídas, umbrales críticos superados y asignación de técnicos"
+>
+  <button class="btn btn-outline btn-sm" (click)="loadIncidentes()">Actualizar</button>
+  @if (canOperate) {
+    <button class="btn btn-primary btn-sm" (click)="showForm = !showForm">
+      {{ showForm ? 'Cancelar' : '+ Registrar Incidente' }}
+    </button>
+  }
+</app-page-header>
+
+<app-alert-banner [error]="errorMsg" [success]="successMsg" />
+
+@if (closingIncident && canOperate) {
+  <app-incidente-close-panel
+    [incidente]="closingIncident"
+    (confirm)="confirmarCierre($event)"
+    (cancelled)="cancelarCierre()"
+  />
+}
+
+@if (showForm && canOperate) {
+  <app-incidente-form
+    [servidores]="servidores"
+    [usuarios]="usuarios"
+    (create)="crearIncidente($event)"
+  />
+}
+
+<div class="card filters-card">
+  <div class="filters">
+    <select class="select filter-estado" [(ngModel)]="filtroEstado" (change)="loadIncidentes()">
+      <option value="">Todos los estados</option>
+      <option value="ACTIVOS">Activos (ABIERTO + EN_PROGRESO)</option>
+      <option value="ABIERTO">ABIERTO</option>
+      <option value="EN_PROGRESO">EN_PROGRESO</option>
+      <option value="RESUELTO">RESUELTO</option>
+    </select>
+    <select class="select filter-servidor" [(ngModel)]="filtroServidor" (change)="loadIncidentes()">
+      <option [ngValue]="null">Todos los servidores</option>
+      @for (srv of servidores; track srv.id_servidor) {
+        <option [ngValue]="srv.id_servidor">{{ srv.nombre }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Servidor</th>
+          <th>Tipo Alerta</th>
+          <th>Descripción</th>
+          <th>Estado</th>
+          <th>Técnico Asignado</th>
+          <th>Inicio / Duración</th>
+          @if (canOperate) {
+            <th>Acciones</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (inc of incidentes; track inc.id_incidente) {
+          <tr>
+            <td>#{{ inc.id_incidente }}</td>
+            <td><strong>{{ inc.servidor_nombre }}</strong></td>
+            <td><app-status-badge [label]="inc.tipo_alerta" variant="danger" /></td>
+            <td class="desc-cell">{{ inc.descripcion || '—' }}</td>
+            <td><app-status-badge [label]="inc.estado" /></td>
+            <td>
+              @if (canOperate) {
+                <select
+                  class="select assign-select"
+                  [ngModel]="inc.id_usuario_asignado"
+                  (ngModelChange)="asignarUsuario(inc, $event)"
+                >
+                  <option [ngValue]="null">Sin asignar</option>
+                  @for (u of usuarios; track u.id_usuario) {
+                    <option [ngValue]="u.id_usuario">{{ u.nombre }}</option>
+                  }
+                </select>
+              } @else {
+                <span>{{ inc.usuario_asignado_nombre || 'Sin asignar' }}</span>
+              }
+            </td>
+            <td>
+              <div>{{ inc.fecha_inicio | date : 'yyyy-MM-dd HH:mm' : 'UTC' }}</div>
+              <div class="duration-sub">{{ inc.duracion_min }} min</div>
+            </td>
+            @if (canOperate) {
+              <td>
+                <div class="row-actions">
+                  @if (inc.estado === 'ABIERTO') {
+                    <button class="btn btn-outline btn-sm" (click)="cambiarEstado(inc, 'EN_PROGRESO')">
+                      Atender
+                    </button>
+                  }
+                  @if (inc.estado !== 'RESUELTO') {
+                    <button class="btn btn-primary btn-sm" (click)="abrirCierre(inc)">
+                      Resolver
+                    </button>
+                  }
+                </div>
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td [attr.colspan]="canOperate ? 8 : 7" class="empty-state">
+              No hay incidentes registrados para los filtros actuales.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="card form-card">
+  <h2 class="card-title">
+    {{ servidor ? 'Editar Servidor #' + servidor.id_servidor : 'Registrar Nuevo Nodo' }}
+  </h2>
+  <form class="inline-form" [class.edit-mode]="servidor !== null" (ngSubmit)="onSubmit()">
+    <div>
+      <label class="field-lbl">Nombre</label>
+      <input class="input" name="nombre" [(ngModel)]="form.nombre" placeholder="app-pagos" required />
+    </div>
+    <div>
+      <label class="field-lbl">Dirección IP / Target</label>
+      <input
+        class="input"
+        name="direccion_ip"
+        [(ngModel)]="form.direccion_ip"
+        placeholder="app-pagos:9100"
+        required
+      />
+    </div>
+    <div>
+      <label class="field-lbl">Tipo de Nodo</label>
+      <select class="select" name="tipo_nodo" [(ngModel)]="form.tipo_nodo">
+        <option value="APP">APP (Servidor de Aplicaciones)</option>
+        <option value="DB">DB (Base de Datos)</option>
+      </select>
+    </div>
+    @if (servidor !== null) {
+      <div>
+        <label class="field-lbl">Estado Actual</label>
+        <select class="select" name="estado_actual" [(ngModel)]="form.estado_actual">
+          <option value="ACTIVO">ACTIVO</option>
+          <option value="CRITICO">CRITICO</option>
+          <option value="CAIDO">CAIDO</option>
+          <option value="MANTENCION">MANTENCION</option>
+        </select>
+      </div>
+    }
+    <div class="actions-col">
+      <button type="submit" class="btn btn-primary">{{ servidor ? 'Actualizar' : 'Guardar' }}</button>
+      @if (servidor !== null) {
+        <button type="button" class="btn btn-outline" (click)="cancelled.emit()">Cancelar</button>
+      }
+    </div>
+  </form>
+</div>

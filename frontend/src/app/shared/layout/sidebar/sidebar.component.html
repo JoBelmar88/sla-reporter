@@ -1,0 +1,30 @@
+<aside class="sidebar">
+  <nav class="side-nav">
+    <a routerLink="/dashboard" routerLinkActive="active">
+      <span class="nav-ico">▦</span> Panel Principal
+    </a>
+    <a routerLink="/servidores" routerLinkActive="active">
+      <span class="nav-ico">⛁</span> Servidores
+    </a>
+    <a routerLink="/metricas" routerLinkActive="active">
+      <span class="nav-ico">∿</span> Métricas
+    </a>
+    <a routerLink="/incidentes" routerLinkActive="active">
+      <span class="nav-ico">⚠</span> Incidentes
+      @if (activeAlerts > 0) {
+        <span class="side-count">{{ activeAlerts }}</span>
+      }
+    </a>
+    <a routerLink="/reportes" routerLinkActive="active">
+      <span class="nav-ico">▤</span> Reportes SLA
+    </a>
+    <a routerLink="/ajustes" routerLinkActive="active">
+      <span class="nav-ico">⚙</span> Ajustes
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="org-label">Empresa de Servicios Logísticos S.A.</div>
+    <div class="org-sub">Observabilidad &amp; SLA v1.0</div>
+  </div>
+</aside>

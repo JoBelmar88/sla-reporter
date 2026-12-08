@@ -1,0 +1,16 @@
+.donut-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+}
+
+.donut-wrap {
+  margin: 6px 0;
+}
+
+.donut-meta {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}

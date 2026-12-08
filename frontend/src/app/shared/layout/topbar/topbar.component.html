@@ -1,0 +1,49 @@
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo" aria-hidden="true">
+      <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+        <rect width="28" height="28" rx="7" fill="#0f2940" />
+        <path
+          d="M7 20L12.5 9L16 15.5L21 8"
+          stroke="#38bdf8"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle cx="21" cy="8" r="2.2" fill="#e0f2fe" />
+      </svg>
+    </div>
+    <span class="brand-name">SLA Reporter</span>
+  </div>
+
+  <nav class="top-nav">
+    <a routerLink="/dashboard" routerLinkActive="active">Panel Principal</a>
+    <a routerLink="/servidores" routerLinkActive="active">Servidores</a>
+    <a routerLink="/metricas" routerLinkActive="active">Métricas</a>
+    <a routerLink="/incidentes" routerLinkActive="active">Incidentes</a>
+    <a routerLink="/reportes" routerLinkActive="active">Reportes SLA</a>
+    <a routerLink="/ajustes" routerLinkActive="active">Ajustes</a>
+  </nav>
+
+  <div class="top-actions">
+    <a routerLink="/incidentes" class="bell-btn" title="Alertas activas">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+      </svg>
+      @if (activeAlerts > 0) {
+        <span class="bell-badge">{{ activeAlerts }}</span>
+      }
+    </a>
+
+    <div class="user-pill">
+      <div class="avatar">{{ userInitials }}</div>
+      <div class="user-meta">
+        <span class="user-name">{{ user?.nombre || 'Usuario' }}</span>
+        <span class="user-role">{{ user?.rol || 'OPERADOR' }}</span>
+      </div>
+    </div>
+
+    <button class="btn btn-outline btn-sm" (click)="logoutClick.emit()">Salir</button>
+  </div>
+</header>

@@ -1,0 +1,42 @@
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-head .card-title {
+  margin: 0;
+}
+
+.link-sm {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.health-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.health-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 11px;
+  border: 1px solid #f1f5f9;
+  border-radius: 9px;
+  background: #fafcff;
+}
+
+.srv-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.srv-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,12 @@
+<div class="card kpi-card">
+  <div class="kpi-top">
+    <span class="kpi-label">{{ label }}</span>
+    @if (badgeLabel) {
+      <app-status-badge [label]="badgeLabel" [variant]="badgeVariant" [dot]="badgeDot" />
+    }
+  </div>
+  <div class="kpi-value" [ngClass]="'tone-' + tone">{{ value }}</div>
+  @if (subtitle) {
+    <div class="kpi-sub">{{ subtitle }}</div>
+  }
+</div>

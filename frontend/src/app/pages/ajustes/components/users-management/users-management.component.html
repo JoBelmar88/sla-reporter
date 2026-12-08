@@ -1,0 +1,72 @@
+<section class="card users-card">
+  <div class="section-head">
+    <h2 class="card-title">Gestión de Usuarios y Roles (RBAC)</h2>
+    <button class="btn btn-primary btn-sm" (click)="showForm = !showForm">
+      {{ showForm ? 'Cancelar' : '+ Crear Usuario' }}
+    </button>
+  </div>
+
+  @if (showForm) {
+    <form class="user-form" (ngSubmit)="onCreate()">
+      <div>
+        <label class="field-lbl">Nombre</label>
+        <input class="input" name="uNombre" [(ngModel)]="form.nombre" placeholder="Ej. Ana Torres" required />
+      </div>
+      <div>
+        <label class="field-lbl">Correo</label>
+        <input class="input" type="email" name="uEmail" [(ngModel)]="form.email" placeholder="ana@empresa.cl" required />
+      </div>
+      <div>
+        <label class="field-lbl">Contraseña (mín. 6)</label>
+        <input class="input" type="password" name="uPass" [(ngModel)]="form.password" placeholder="••••••" required />
+      </div>
+      <div>
+        <label class="field-lbl">Rol</label>
+        <select class="select" name="uRol" [(ngModel)]="form.rol">
+          <option value="OPERADOR">OPERADOR</option>
+          <option value="GERENCIA">GERENCIA</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
+      </div>
+      <div class="submit-col">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+  }
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Fecha Creación (UTC)</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of usuarios; track u.id_usuario) {
+          <tr>
+            <td>#{{ u.id_usuario }}</td>
+            <td><strong>{{ u.nombre }}</strong></td>
+            <td>{{ u.email }}</td>
+            <td>
+              <select
+                class="select role-select"
+                [ngModel]="u.rol"
+                [disabled]="u.id_usuario === currentUserId"
+                (ngModelChange)="onRoleChange(u, $event)"
+              >
+                <option value="ADMIN">ADMIN</option>
+                <option value="OPERADOR">OPERADOR</option>
+                <option value="GERENCIA">GERENCIA</option>
+              </select>
+            </td>
+            <td>{{ u.fecha_creacion ? (u.fecha_creacion | date : 'yyyy-MM-dd HH:mm' : 'UTC') : '—' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

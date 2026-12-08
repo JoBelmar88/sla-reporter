@@ -1,0 +1,17 @@
+<div class="card">
+  <div class="section-head">
+    <h2 class="card-title">Salud del Servidor</h2>
+    <a routerLink="/servidores" class="link-sm">Ver todos →</a>
+  </div>
+  <div class="health-list">
+    @for (srv of servidores; track srv.id_servidor) {
+      <div class="health-row">
+        <div>
+          <div class="srv-name">{{ srv.nombre }}</div>
+          <div class="srv-meta">{{ srv.tipo_nodo }} · {{ srv.direccion_ip }}</div>
+        </div>
+        <app-status-badge [label]="srv.estado_actual" [dot]="true" />
+      </div>
+    }
+  </div>
+</div>

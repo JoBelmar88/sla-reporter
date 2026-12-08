@@ -1,0 +1,98 @@
+<app-page-header
+  title="Ajustes, Salud y Auditoría del Sistema"
+  subtitle="Monitoreo de conectividad con Prometheus, capacidad de MySQL, usuarios RBAC y trazas técnicas (RNF-04 / RNF-05)"
+>
+  @if (canOperate) {
+    <button class="btn btn-outline btn-sm" (click)="forzarRecoleccion()">
+      Recolectar Telemetría Ahora
+    </button>
+  }
+  @if (isAdmin) {
+    <button class="btn btn-primary btn-sm" (click)="ejecutarDepuracion()">
+      Verificar Capacidad / Depurar
+    </button>
+  }
+</app-page-header>
+
+<app-alert-banner [error]="errorMsg" [success]="successMsg" />
+
+@if (salud) {
+  <section class="health-grid">
+    <div class="card">
+      <h2 class="card-title">API Backend (Node.js)</h2>
+      <app-status-badge label="OPERATIVO" variant="success" [dot]="true" />
+      <p class="meta">Uptime del proceso: {{ salud.backend.uptime_segundos }} s</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Data Provider (Prometheus)</h2>
+      <app-status-badge
+        [label]="salud.prometheus.ok ? 'CONECTADO' : 'SIN CONEXIÓN'"
+        [variant]="salud.prometheus.ok ? 'success' : 'danger'"
+        [dot]="true"
+      />
+      <p class="meta">
+        {{
+          salud.prometheus.ok
+            ? 'Latencia HTTP: ' + (salud.prometheus.latencyMs ?? 0) + ' ms (Timeout máx: 5000 ms)'
+            : 'Detalle: ' + (salud.prometheus.error || 'Error de conexión')
+        }}
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Almacenamiento MySQL (RNF-05)</h2>
+      <app-status-badge
+        [label]="salud.almacenamiento_mysql.usage_percent + '% usado'"
+        [variant]="salud.almacenamiento_mysql.alert_triggered ? 'danger' : 'success'"
+      />
+      <p class="meta">
+        {{ salud.almacenamiento_mysql.size_mb }} MB / {{ salud.almacenamiento_mysql.max_mb }} MB
+        (Alerta preventiva al {{ salud.almacenamiento_mysql.warn_threshold_percent }}%)
+      </p>
+    </div>
+  </section>
+}
+
+@if (isAdmin) {
+  <app-users-management
+    [usuarios]="usuarios"
+    [currentUserId]="currentUserId"
+    (createUser)="crearUsuario($event)"
+    (roleChange)="cambiarRol($event)"
+  />
+}
+
+<section class="card">
+  <h2 class="card-title">Bitácora de Auditoría del Sistema (auditoria_sistema)</h2>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Fecha (UTC)</th>
+          <th>Origen</th>
+          <th>Nivel</th>
+          <th>Código</th>
+          <th>Mensaje</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of auditoria; track a.id_auditoria) {
+          <tr>
+            <td>{{ a.fecha_evento | date : 'yyyy-MM-dd HH:mm:ss' : 'UTC' }}</td>
+            <td><code>{{ a.origen }}</code></td>
+            <td><app-status-badge [label]="a.nivel" /></td>
+            <td><code>{{ a.codigo_error || '—' }}</code></td>
+            <td>{{ a.mensaje }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty-state">
+              Sin eventos de error ni alertas de capacidad registradas.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

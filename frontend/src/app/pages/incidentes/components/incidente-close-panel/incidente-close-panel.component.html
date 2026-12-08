@@ -1,0 +1,20 @@
+<div class="card close-card">
+  <h2 class="card-title">
+    Resolver Incidente #{{ incidente.id_incidente }} ({{ incidente.servidor_nombre }} · {{ incidente.tipo_alerta }})
+  </h2>
+  <form class="close-form" (ngSubmit)="onConfirm()">
+    <div class="input-col">
+      <label class="field-lbl">Nota de resolución / causa raíz (opcional)</label>
+      <input
+        class="input"
+        name="notaCierre"
+        [(ngModel)]="notaCierre"
+        placeholder="Ej. Se reinició servicio y se liberó memoria caché..."
+      />
+    </div>
+    <div class="actions-col">
+      <button type="submit" class="btn btn-primary">Confirmar Cierre</button>
+      <button type="button" class="btn btn-outline" (click)="cancelled.emit()">Cancelar</button>
+    </div>
+  </form>
+</div>

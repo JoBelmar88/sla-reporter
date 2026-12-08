@@ -1,0 +1,9 @@
+{
+  "name": "sla-node-simulator",
+  "version": "1.0.0",
+  "description": "Simulador liviano de métricas Prometheus para los nodos críticos de SLA Reporter",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,48 @@
+.users-card {
+  margin-bottom: 18px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.section-head .card-title {
+  margin: 0;
+}
+
+.user-form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 14px;
+  background: var(--bg-subtle);
+  border-radius: 10px;
+}
+
+.submit-col {
+  align-self: end;
+}
+
+.field-lbl {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.role-select {
+  max-width: 150px;
+  padding: 5px 8px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+  .user-form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,4 @@
+.text-alert {
+  color: var(--danger);
+  font-weight: 700;
+}

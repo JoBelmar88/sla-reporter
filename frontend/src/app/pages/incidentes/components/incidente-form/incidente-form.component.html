@@ -1,0 +1,45 @@
+<div class="card form-card">
+  <h2 class="card-title">Nuevo Ticket de Incidente</h2>
+  <form class="create-grid" (ngSubmit)="onSubmit()">
+    <div>
+      <label class="field-lbl">Servidor Afectado</label>
+      <select class="select" name="id_servidor" [(ngModel)]="form.id_servidor" required>
+        @for (srv of servidores; track srv.id_servidor) {
+          <option [ngValue]="srv.id_servidor">{{ srv.nombre }} ({{ srv.tipo_nodo }})</option>
+        }
+      </select>
+    </div>
+    <div>
+      <label class="field-lbl">Tipo de Alerta</label>
+      <select class="select" name="tipo_alerta" [(ngModel)]="form.tipo_alerta">
+        <option value="NODO_CAIDO">NODO_CAIDO</option>
+        <option value="CPU_ALTA">CPU_ALTA</option>
+        <option value="RAM_ALTA">RAM_ALTA</option>
+        <option value="DISCO_BAJO">DISCO_BAJO</option>
+        <option value="MANUAL">MANUAL</option>
+      </select>
+    </div>
+    <div>
+      <label class="field-lbl">Técnico Asignado</label>
+      <select class="select" name="id_usuario_asignado" [(ngModel)]="form.id_usuario_asignado">
+        <option [ngValue]="null">Sin asignar</option>
+        @for (u of usuarios; track u.id_usuario) {
+          <option [ngValue]="u.id_usuario">{{ u.nombre }} ({{ u.rol }})</option>
+        }
+      </select>
+    </div>
+    <div class="full-col">
+      <label class="field-lbl">Descripción</label>
+      <input
+        class="input"
+        name="descripcion"
+        [(ngModel)]="form.descripcion"
+        placeholder="Detalle del evento detectado..."
+        required
+      />
+    </div>
+    <div>
+      <button type="submit" class="btn btn-primary">Crear Incidente</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,29 @@
+<div class="card donut-card">
+  <h2 class="card-title">{{ title }}</h2>
+  <div class="donut-wrap">
+    <svg viewBox="0 0 140 140" width="148" height="148">
+      <circle cx="70" cy="70" r="54" fill="none" stroke="#e2e8f0" stroke-width="14" />
+      <circle
+        cx="70"
+        cy="70"
+        r="54"
+        fill="none"
+        [attr.stroke]="strokeColor"
+        stroke-width="14"
+        stroke-linecap="round"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="offset"
+        transform="rotate(-90 70 70)"
+      />
+      <text x="70" y="68" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+        {{ percentage | number : '1.2-2' }}%
+      </text>
+      <text x="70" y="86" text-anchor="middle" font-size="10" fill="#64748b">
+        Meta {{ target }}%
+      </text>
+    </svg>
+  </div>
+  <div class="donut-meta">
+    Caída acumulada: <strong>{{ downtimeMinutes }} min</strong>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="shell">
+  <app-topbar [user]="user" [activeAlerts]="activeAlerts" (logoutClick)="logout()" />
+
+  <div class="body-wrap">
+    <app-sidebar [activeAlerts]="activeAlerts" />
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

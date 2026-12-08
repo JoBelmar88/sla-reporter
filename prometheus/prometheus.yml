@@ -1,0 +1,32 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: 'app-servers'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['app-wms:9100']
+        labels:
+          node: 'app-wms'
+          tipo_nodo: 'APP'
+      - targets: ['app-tracking:9100']
+        labels:
+          node: 'app-tracking'
+          tipo_nodo: 'APP'
+      - targets: ['app-ruteo:9100']
+        labels:
+          node: 'app-ruteo'
+          tipo_nodo: 'APP'
+
+  - job_name: 'db-servers'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['db-inventario:9104']
+        labels:
+          node: 'db-inventario'
+          tipo_nodo: 'DB'
+      - targets: ['db-clientes:9104']
+        labels:
+          node: 'db-clientes'
+          tipo_nodo: 'DB'

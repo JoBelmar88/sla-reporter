@@ -1,0 +1,38 @@
+.filters-card {
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-estado {
+  max-width: 240px;
+}
+
+.filter-servidor {
+  max-width: 240px;
+}
+
+.desc-cell {
+  max-width: 260px;
+  white-space: pre-line;
+}
+
+.assign-select {
+  min-width: 150px;
+  padding: 5px 8px;
+  font-size: 0.8rem;
+}
+
+.duration-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+}

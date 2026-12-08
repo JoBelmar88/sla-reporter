@@ -1,0 +1,87 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="logo-row">
+      <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+        <rect width="36" height="36" rx="9" fill="#0f2940" />
+        <path d="M9 26L16 12L20.5 20L27 10.5" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <circle cx="27" cy="10.5" r="2.8" fill="#e0f2fe" />
+      </svg>
+      <span class="logo-text">SLA Reporter</span>
+    </div>
+
+    <h1 class="welcome-title">
+      {{ isRegisterMode ? 'Crear cuenta en SLA Reporter' : 'Bienvenido a SLA Reporter' }}
+    </h1>
+    <p class="welcome-sub">
+      {{
+      isRegisterMode
+      ? 'Complete sus datos para registrarse en la plataforma'
+      : 'Por favor, ingrese sus datos para iniciar sesión'
+      }}
+    </p>
+
+    <div class="login-card">
+      <app-alert-banner [error]="errorMsg" [success]="successMsg" />
+
+      @if (!isRegisterMode) {
+      <form (ngSubmit)="onLogin()">
+        <div class="field">
+          <label for="identificador">Usuario o Correo</label>
+          <input id="identificador" name="identificador" type="text" class="input" placeholder="admin@slareporter.local"
+            [(ngModel)]="identificador" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" class="input" placeholder="••••••••"
+            [(ngModel)]="password" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary full-btn" [disabled]="loading">
+          {{ loading ? 'Validando...' : 'Iniciar Sesión' }}
+        </button>
+      </form>
+
+      <div class="switch-row">
+        ¿No tiene una cuenta?
+        <a href="javascript:void(0)" (click)="toggleMode()">Registrarse</a>
+      </div>
+      } @else {
+      <form (ngSubmit)="onRegister()">
+        <div class="field">
+          <label for="regNombre">Nombre completo</label>
+          <input id="regNombre" name="regNombre" type="text" class="input" placeholder="Ej. José Belmar"
+            [(ngModel)]="regNombre" required />
+        </div>
+
+        <div class="field">
+          <label for="regEmail">Correo electrónico</label>
+          <input id="regEmail" name="regEmail" type="email" class="input" placeholder="nombre@empresa.cl"
+            [(ngModel)]="regEmail" required />
+        </div>
+
+        <div class="field">
+          <label for="regPassword">Contraseña (mín. 6 caracteres)</label>
+          <input id="regPassword" name="regPassword" type="password" class="input" placeholder="••••••••"
+            [(ngModel)]="regPassword" required />
+        </div>
+
+        <div class="dev-hint register-hint">
+          Las cuentas creadas por registro público inician con rol <strong>OPERADOR</strong>. Un
+          administrador puede cambiar roles desde <strong>Ajustes</strong>.
+        </div>
+
+        <button type="submit" class="btn btn-primary full-btn" [disabled]="loading">
+          {{ loading ? 'Creando cuenta...' : 'Crear Cuenta' }}
+        </button>
+      </form>
+
+      <div class="switch-row">
+        ¿Ya tiene una cuenta?
+        <a href="javascript:void(0)" (click)="toggleMode()">Iniciar Sesión</a>
+      </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+.close-card {
+  margin-bottom: 18px;
+  border-color: var(--primary);
+}
+
+.close-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.input-col {
+  flex: 1;
+  min-width: 240px;
+}
+
+.actions-col {
+  align-self: end;
+  display: flex;
+  gap: 8px;
+}
+
+.field-lbl {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}

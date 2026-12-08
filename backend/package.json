@@ -1,0 +1,23 @@
+{
+  "name": "sla-reporter-backend",
+  "version": "1.0.0",
+  "description": "API REST y motor de observabilidad/SLA en Node.js + Express para SLA Reporter",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test test/*.test.js",
+    "qa": "node scripts/qa-smoke.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5",
+    "node-cron": "^3.0.3",
+    "pdfkit": "^0.15.2"
+  }
+}

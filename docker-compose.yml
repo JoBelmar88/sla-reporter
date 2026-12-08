@@ -1,0 +1,185 @@
+services:
+  # ==========================================
+  # Frontend SPA: Angular + Nginx (puerto 80)
+  # ==========================================
+  frontend:
+    build: ./frontend
+    container_name: sla-frontend
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    depends_on:
+      - backend
+    networks:
+      - sla-network
+    restart: unless-stopped
+
+  # ==========================================
+  # Backend API REST: Node.js + Express (puerto 3000)
+  # ==========================================
+  backend:
+    build: ./backend
+    container_name: sla-backend
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      BACKEND_PORT: 3000
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      JWT_SECRET: ${JWT_SECRET:-sla_reporter_jwt_secret_dev_2026}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${MYSQL_USER:-sla_user}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-sla_pass_2026}
+      DB_NAME: ${MYSQL_DATABASE:-sla_reporter}
+      PROMETHEUS_URL: http://prometheus:9090
+      PROMETHEUS_TIMEOUT_MS: ${PROMETHEUS_TIMEOUT_MS:-5000}
+      COLLECT_INTERVAL_SECONDS: ${COLLECT_INTERVAL_SECONDS:-10}
+      SUSTAINED_BREACH_COUNT: ${SUSTAINED_BREACH_COUNT:-2}
+      SLA_TARGET_PERCENT: ${SLA_TARGET_PERCENT:-99.9}
+      THRESHOLD_CPU_MAX: ${THRESHOLD_CPU_MAX:-85}
+      THRESHOLD_RAM_MAX: ${THRESHOLD_RAM_MAX:-85}
+      THRESHOLD_DISK_FREE_MIN: ${THRESHOLD_DISK_FREE_MIN:-15}
+      METRIC_RETENTION_DAYS: ${METRIC_RETENTION_DAYS:-90}
+      DEFAULT_ADMIN_EMAIL: ${DEFAULT_ADMIN_EMAIL:-admin@slareporter.local}
+      DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD:-admin123}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      prometheus:
+        condition: service_started
+    networks:
+      - sla-network
+    restart: unless-stopped
+
+  # ==========================================
+  # Base de Datos: MySQL 8.0
+  # ==========================================
+  mysql:
+    image: mysql:8.0
+    container_name: sla-mysql
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_sla_2026}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-sla_reporter}
+      MYSQL_USER: ${MYSQL_USER:-sla_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-sla_pass_2026}
+    command:
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_unicode_ci"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - sla-network
+    restart: unless-stopped
+
+  # ==========================================
+  # Telemetría: Prometheus
+  # ==========================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=7d"
+    depends_on:
+      - app-wms
+      - app-tracking
+      - app-ruteo
+      - db-inventario
+      - db-clientes
+    networks:
+      - sla-network
+    restart: unless-stopped
+
+  # ==========================================
+  # Nodos Simulados: Servidores de Aplicaciones (puerto 9100)
+  # ==========================================
+  app-wms:
+    build: ./simulator
+    container_name: app-wms
+    environment:
+      NODE_NAME: app-wms
+      NODE_TYPE: APP
+      METRICS_PORT: 9100
+    expose:
+      - "9100"
+    networks:
+      - sla-network
+    restart: unless-stopped
+
+  app-tracking:
+    build: ./simulator
+    container_name: app-tracking
+    environment:
+      NODE_NAME: app-tracking
+      NODE_TYPE: APP
+      METRICS_PORT: 9100
+    expose:
+      - "9100"
+    networks:
+      - sla-network
+    restart: unless-stopped
+
+  app-ruteo:
+    build: ./simulator
+    container_name: app-ruteo
+    environment:
+      NODE_NAME: app-ruteo
+      NODE_TYPE: APP
+      METRICS_PORT: 9100
+    expose:
+      - "9100"
+    networks:
+      - sla-network
+    restart: unless-stopped
+
+  # ==========================================
+  # Nodos Simulados: Motores de Base de Datos (puerto 9104)
+  # ==========================================
+  db-inventario:
+    build: ./simulator
+    container_name: db-inventario
+    environment:
+      NODE_NAME: db-inventario
+      NODE_TYPE: DB
+      METRICS_PORT: 9104
+    expose:
+      - "9104"
+    networks:
+      - sla-network
+    restart: unless-stopped
+
+  db-clientes:
+    build: ./simulator
+    container_name: db-clientes
+    environment:
+      NODE_NAME: db-clientes
+      NODE_TYPE: DB
+      METRICS_PORT: 9104
+    expose:
+      - "9104"
+    networks:
+      - sla-network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    name: sla-mysql-data
+
+networks:
+  sla-network:
+    name: sla-network
+    driver: bridge

@@ -1,0 +1,49 @@
+<section class="card">
+  <div class="section-head">
+    <h2 class="card-title">Incidentes Activos</h2>
+    <a routerLink="/incidentes" class="link-sm">Gestionar incidentes →</a>
+  </div>
+
+  @if (incidentes.length > 0) {
+    <div class="priority-banner">
+      <span class="badge-dot priority-dot"></span>
+      <strong>Atención prioritaria:</strong>
+      {{ incidentes[0].servidor_nombre }} —
+      {{ incidentes[0].tipo_alerta }}
+      ({{ incidentes[0].descripcion }})
+    </div>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Servidor</th>
+            <th>Tipo Alerta</th>
+            <th>Estado</th>
+            <th>Técnico Asignado</th>
+            <th>Inicio (UTC)</th>
+            <th>Duración</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (inc of incidentes; track inc.id_incidente) {
+            <tr>
+              <td>#{{ inc.id_incidente }}</td>
+              <td><strong>{{ inc.servidor_nombre }}</strong></td>
+              <td><app-status-badge [label]="inc.tipo_alerta" variant="danger" /></td>
+              <td><app-status-badge [label]="inc.estado" /></td>
+              <td>{{ inc.usuario_asignado_nombre || 'Sin asignar' }}</td>
+              <td>{{ inc.fecha_inicio | date : 'yyyy-MM-dd HH:mm:ss' : 'UTC' }}</td>
+              <td>{{ inc.duracion_min }} min</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="ok-banner">
+      ✓ Sin incidentes activos. Todos los nodos operan dentro de los umbrales SLA configurados.
+    </div>
+  }
+</section>
