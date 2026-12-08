@@ -4,25 +4,27 @@
 
 .chart-svg {
   width: 100%;
-  height: 145px;
+  height: 150px;
   display: block;
 }
 
 .chart-axis {
   display: flex;
   justify-content: space-between;
-  font-size: 0.72rem;
-  color: #64748b;
-  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 6px;
 }
 
 .empty-chart {
-  height: 145px;
+  height: 150px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #94a3b8;
   font-size: 0.85rem;
   background: #f8fafc;
-  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
 }

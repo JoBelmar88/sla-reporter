@@ -1,38 +1,41 @@
 .window-pills {
   display: inline-flex;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 2px;
+  background: #e2e8f0;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 2px;
 }
 
 .pill-btn {
   border: none;
   background: transparent;
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 0.8rem;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .pill-btn.active {
-  background: var(--primary);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--primary-dark);
+  box-shadow: 0 1px 4px rgba(11, 18, 32, 0.12);
 }
 
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
   margin-bottom: 18px;
 }
 
 .mid-grid {
   display: grid;
   grid-template-columns: 1fr 1.15fr 1.15fr;
-  gap: 16px;
+  gap: 18px;
   margin-bottom: 18px;
 }
 
@@ -48,8 +51,10 @@
 }
 
 .metric-big {
-  font-size: 1.85rem;
+  font-family: var(--font-mono);
+  font-size: 1.9rem;
   font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
   margin-bottom: 8px;
 }
