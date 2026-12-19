@@ -43,6 +43,15 @@
         <option [ngValue]="srv.id_servidor">{{ srv.nombre }}</option>
       }
     </select>
+    <select class="select filter-usuario" [(ngModel)]="filtroUsuario" (change)="loadIncidentes()">
+      <option [ngValue]="null">Todos los usuarios</option>
+      <option [ngValue]="'SIN_ASIGNAR'">Sin asignar</option>
+      @for (u of usuarios; track u.id_usuario) {
+        <option [ngValue]="u.id_usuario">
+          {{ u.nombre }}{{ u.id_usuario === currentUserId ? ' (Tú)' : '' }}
+        </option>
+      }
+    </select>
   </div>
 </div>
 

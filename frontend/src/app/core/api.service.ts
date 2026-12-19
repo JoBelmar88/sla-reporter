@@ -64,10 +64,14 @@ export class ApiService {
   getIncidentes(filters: {
     estado?: string;
     id_servidor?: number | null;
+    id_usuario_asignado?: number | 'SIN_ASIGNAR' | null;
   }): Observable<Incidente[]> {
     let params = new HttpParams();
     if (filters.estado) params = params.set('estado', filters.estado);
     if (filters.id_servidor) params = params.set('id_servidor', String(filters.id_servidor));
+    if (filters.id_usuario_asignado !== undefined && filters.id_usuario_asignado !== null) {
+      params = params.set('id_usuario_asignado', String(filters.id_usuario_asignado));
+    }
     return this.http.get<Incidente[]>('/api/incidentes', { params });
   }
 

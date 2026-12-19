@@ -16,6 +16,10 @@
   max-width: 240px;
 }
 
+.filter-usuario {
+  max-width: 260px;
+}
+
 .desc-cell {
   max-width: 260px;
   white-space: pre-line;

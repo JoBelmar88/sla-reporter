@@ -33,6 +33,7 @@ export class IncidentesComponent implements OnInit {
   private readonly auth = inject(AuthService);
 
   readonly canOperate = this.auth.canOperate();
+  readonly currentUserId: number | null = this.auth.getUser()?.id_usuario ?? null;
 
   incidentes: Incidente[] = [];
   servidores: Servidor[] = [];
@@ -40,6 +41,7 @@ export class IncidentesComponent implements OnInit {
 
   filtroEstado = '';
   filtroServidor: number | null = null;
+  filtroUsuario: number | 'SIN_ASIGNAR' | null = this.currentUserId;
   showForm = false;
   closingIncident: Incidente | null = null;
   errorMsg = '';
@@ -60,7 +62,11 @@ export class IncidentesComponent implements OnInit {
   loadIncidentes(): void {
     this.errorMsg = '';
     this.api
-      .getIncidentes({ estado: this.filtroEstado, id_servidor: this.filtroServidor })
+      .getIncidentes({
+        estado: this.filtroEstado,
+        id_servidor: this.filtroServidor,
+        id_usuario_asignado: this.filtroUsuario,
+      })
       .subscribe({
         next: (rows) => (this.incidentes = rows),
         error: (err) => (this.errorMsg = err?.error?.message || 'Error al cargar incidentes'),

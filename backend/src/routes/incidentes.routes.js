@@ -7,11 +7,18 @@ const router = express.Router();
 
 /**
  * GET /api/incidentes
- * Filtros opcionales: estado, id_servidor, tipo_alerta, fechaInicio, fechaFin.
+ * Filtros opcionales: estado, id_servidor, id_usuario_asignado, tipo_alerta, fechaInicio, fechaFin.
  */
 router.get('/', async (req, res, next) => {
   try {
-    const { estado, id_servidor, tipo_alerta, fechaInicio, fechaFin } = req.query;
+    const {
+      estado,
+      id_servidor,
+      id_usuario_asignado,
+      tipo_alerta,
+      fechaInicio,
+      fechaFin,
+    } = req.query;
     const where = [];
     const params = [];
 
@@ -27,6 +34,18 @@ router.get('/', async (req, res, next) => {
     if (id_servidor) {
       where.push('i.id_servidor = ?');
       params.push(Number.parseInt(id_servidor, 10));
+    }
+    if (id_usuario_asignado !== undefined && id_usuario_asignado !== '') {
+      const normalizedUser = String(id_usuario_asignado).trim().toUpperCase();
+      if (normalizedUser === 'SIN_ASIGNAR' || normalizedUser === 'NULL') {
+        where.push('i.id_usuario_asignado IS NULL');
+      } else {
+        const parsedUserId = Number.parseInt(normalizedUser, 10);
+        if (!Number.isNaN(parsedUserId)) {
+          where.push('i.id_usuario_asignado = ?');
+          params.push(parsedUserId);
+        }
+      }
     }
     if (tipo_alerta) {
       where.push('i.tipo_alerta = ?');
